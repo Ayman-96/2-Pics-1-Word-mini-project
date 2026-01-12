@@ -13,7 +13,7 @@ export default function App() {
     </>
   );
 }
-console.log("hgot");
+console.log("push");
 function Start({ setStart }) {
   return (
     <div className="start-container">
