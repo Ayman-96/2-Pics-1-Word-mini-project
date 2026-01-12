@@ -1,0 +1,509 @@
+/* =========================================
+   1. IMPORTS & VARS
+   ========================================= */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=JetBrains+Mono:wght@700&display=swap");
+:root {
+  /* RETURNING TO THE LUXURY PURPLE THEME */
+  --bg-gradient: linear-gradient(135deg, #2e1065 0%, #4c1d95 40%, #1e1b4b 100%);
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.2);
+
+  --neon-blue: #0ea5e9; /* Light Electric Blue */
+  --neon-green: #22c55e;
+  --neon-red: #ef4444;
+  --input-default: #fbbf24; /* Yellow for visibility */
+
+  --font-main: "Poppins", sans-serif;
+  --font-code: "JetBrains Mono", monospace;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-main);
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+.progress {
+  color: white;
+  text-shadow: 0 0 20px rgba(14, 165, 233, 0.6);
+}
+/* =========================================
+   2. CONTAINERS (BIGGER SIZE)
+   ========================================= */
+.start-container,
+.container,
+.end-container {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 2px solid var(--glass-border);
+  border-radius: 30px;
+  padding: 3rem;
+  width: 95%;
+  max-width: 800px; /* INCREASED WIDTH */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* =========================================
+   3. SHIMMER TITLE ANIMATION
+   ========================================= */
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.title {
+  font-size: 3rem; /* Bigger Title */
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+
+  /* The Shimmer Magic */
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #00f3ff 25%,
+    #ff00ff 50%,
+    #00f3ff 75%,
+    #ffffff 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+
+  text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+  font-size: 1.3rem;
+  color: #e0e7ff;
+  margin-bottom: 2rem;
+}
+
+/* =========================================
+   4. START & RULES
+   ========================================= */
+.rules {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rules li {
+  font-size: 1.3rem; /* Bigger text for kids */
+  margin-bottom: 15px;
+  list-style: none;
+}
+
+.start-btn,
+.restart-btn {
+  background: linear-gradient(45deg, var(--primary), #818cf8);
+  border: none;
+  padding: 1.2rem 4rem;
+  font-size: 1.5rem;
+  color: white;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+  transition: transform 0.2s;
+  font-weight: 700;
+}
+.start-btn:hover {
+  transform: scale(1.05);
+}
+
+/* =========================================
+   5. HUD
+   ========================================= */
+.hud-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+.life-left {
+  letter-spacing: 5px;
+  filter: drop-shadow(0 0 5px red);
+}
+
+/* =========================================
+   6. IMAGES & OPERATORS
+   ========================================= */
+.question-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin: 2.5rem 0;
+}
+
+.img1,
+.img2 {
+  width: 220px; /* MASSIVE IMAGES */
+  height: 220px;
+  object-fit: contain; /* Prevents cutting off parts of the images */
+  background: white;
+  border-radius: 25px;
+  border: 6px solid white;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.img1:hover,
+.img2:hover {
+  transform: scale(1.1) rotate(-2deg);
+  border-color: var(--neon-blue);
+}
+
+#plus,
+#equals {
+  font-size: 4rem;
+  font-weight: 900;
+  color: var(--neon-blue); /* LIGHT BLUE */
+  text-shadow: 0 0 20px rgba(14, 165, 233, 0.6);
+}
+/* =========================================
+   7. INPUT & FEEDBACK
+   ========================================= */
+.answer h2 {
+  font-size: 1.4rem;
+  color: #c7d2fe;
+  margin-bottom: 1rem;
+}
+
+.input {
+  background: rgba(0, 0, 0, 0.4);
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 15px;
+  width: 100%;
+
+  /* Text Styles */
+  font-family: var(--font-code);
+  font-size: 2.5rem; /* Bigger text */
+  color: var(--input-text-color); /* Bright Yellow */
+  text-shadow: 0 0 10px rgba(34, 47, 233, 0.5); /* Glow */
+  text-align: center;
+  letter-spacing: 20px; /* Keeping spacing */
+  text-transform: uppercase;
+  outline: none;
+  transition: 0.3s;
+}
+
+.input:focus {
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 25px rgba(0, 243, 255, 0.3);
+}
+
+/* Badge style for letter count */
+#word-size {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 1rem;
+  margin-top: 1rem;
+  color: #94a3b8;
+  font-family: var(--font-code);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* The Wrong Text Design */
+.wrong-answer {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ff4d4d;
+  font-weight: 800;
+  font-size: 1.5rem;
+  padding: 10px 30px;
+  border-radius: 50px;
+  border: 2px solid #ff4d4d;
+  display: inline-block;
+  margin-top: 15px;
+  box-shadow: 0 0 15px rgba(255, 77, 77, 0.4);
+  animation: shake 0.5s ease-in-out;
+}
+
+/* Shake Animation */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-10px);
+  }
+  75% {
+    transform: translateX(10px);
+  }
+}
+
+.wrong-input {
+  border-color: #ff4d4d !important;
+  animation: shake 0.4s;
+}
+
+.correct-input {
+  border-color: var(--neon-green) !important;
+  color: var(--neon-green) !important;
+  text-shadow: 0 0 15px var(--neon-green);
+}
+/* =========================================
+   WRONG CARD (LIFE RAN OUT) DESIGN
+   ========================================= */
+
+.wrong-card {
+  margin-top: 2rem;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px dashed rgba(239, 68, 68, 0.4); /* Dashed red border for "Correction" feel */
+  border-radius: 30px;
+  animation: slideDown 0.5s ease-out;
+}
+
+.wrong-title {
+  font-size: 2.2rem;
+  color: #fbbf24; /* Warning Yellow */
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+  animation: pulseScale 2s infinite;
+}
+
+.wrong-subtitle {
+  font-size: 1.2rem;
+  color: #e2e8f0;
+  line-height: 1.5;
+  max-width: 80%;
+  margin: 0 auto 1.5rem auto;
+}
+
+.wrong-divider {
+  height: 4px;
+  width: 100px;
+  background: linear-gradient(90deg, transparent, var(--neon-red), transparent);
+  margin: 1.5rem auto;
+  border-radius: 2px;
+  box-shadow: 0 0 10px var(--neon-red);
+}
+
+.wrong-reveal {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 0;
+}
+
+/* Animations for the Wrong Card */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseScale {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+/* =========================================
+   8. DEFINITION & NEXT BUTTON
+   ========================================= */
+.definition {
+  margin-top: 2rem;
+  padding: 2rem;
+  background: #fff;
+  color: #1e1b4b;
+  border-radius: 20px;
+  animation: popUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes popUp {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.definition h2 {
+  font-size: 2rem;
+  margin-top: 0;
+}
+.definition h2.correct {
+  color: #10b981;
+}
+.definition h2.wrong {
+  color: #ef4444;
+}
+
+.redImg,
+.greenImg {
+  width: 100%;
+  max-width: 450px;
+  height: 300px; /* Bigger reveal image */
+  object-fit: cover;
+  border-radius: 15px;
+  margin: 1rem 0;
+  border: 4px solid;
+}
+.redImg {
+  border-color: #ef4444;
+}
+.greenImg {
+  border-color: #10b981;
+}
+
+/* RGB NEON BUTTON */
+@keyframes rainbowBorder {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+/* The RGB Glow border effect */
+#next {
+  margin-top: 2rem;
+  cursor: pointer;
+  padding: 1.2rem 4rem;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: white;
+  background: #000;
+  border: none;
+  border-radius: 15px;
+  position: relative;
+  z-index: 0;
+  transition: 0.3s;
+}
+
+#next::before {
+  content: "";
+  background: linear-gradient(
+    45deg,
+    #ff0000,
+    #ff7300,
+    #fffb00,
+    #48ff00,
+    #00ffd5,
+    #002bff,
+    #7a00ff,
+    #ff00c8,
+    #ff0000
+  );
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  background-size: 400%;
+  z-index: -1;
+  filter: blur(5px);
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  animation: glowing 20s linear infinite;
+  opacity: 1;
+  border-radius: 15px;
+}
+
+@keyframes glowing {
+  0% {
+    background-position: 0 0;
+  }
+  50% {
+    background-position: 400% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-10px);
+  }
+  40%,
+  80% {
+    transform: translateX(10px);
+  }
+}
+
+/* =========================================
+   9. END SCREEN & RESPONSIVE
+   ========================================= */
+.end-title {
+  font-size: 3.5rem;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+.count-errors {
+  font-family: var(--font-code);
+  font-size: 1.5rem;
+  background: rgba(239, 68, 68, 0.2);
+  border: 2px solid #ef4444;
+  padding: 10px 20px;
+  border-radius: 15px;
+  margin: 20px 0;
+}
+
+@media (max-width: 650px) {
+  .title {
+    font-size: 2rem;
+  }
+  .img1,
+  .img2 {
+    width: 120px;
+    height: 120px;
+  }
+  #plus,
+  #equals {
+    font-size: 2rem;
+  }
+  .input {
+    font-size: 1.8rem;
+    letter-spacing: 10px;
+  }
+  .container {
+    padding: 1.5rem;
+    width: 95%;
+  }
+}
